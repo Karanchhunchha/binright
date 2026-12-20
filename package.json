@@ -1,0 +1,1 @@
+{"author":"Karan Chhunchha","description":"BinRight — contamination-first waste sorting coach (Arbiter Hacks V1, Rethinking Waste)","name":"binright","scripts":{"start":"python3 -m http.server 8080","test":"node --test tests/engine.test.mjs"},"type":"module","version":"1.0.0"}

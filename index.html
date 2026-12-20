@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinRight — Rethinking Waste | Karan Chhunchha</title>
+<style>
+  :root{--bg:#0b1220;--card:#111a2e;--line:#22304d;--text:#e8eef7;--muted:#94a7c2;--accent:#22c55e;--accent2:#3b82f6}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--text)}
+  header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+  .badge{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+  h1{font-size:clamp(34px,6vw,56px);margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)} .sub{color:var(--muted);max-width:720px;line-height:1.55}
+  main{max-width:1080px;margin:auto;padding:16px 20px 48px;display:grid;gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  h2{margin:0 0 6px;font-size:19px} .hint{color:var(--muted);font-size:13px;line-height:1.5}
+  input,select{width:100%;padding:11px 12px;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:#0d1628;color:var(--text);font-size:15px}
+  button{background:var(--accent);color:#04120a;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chip{padding:5px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;cursor:pointer;color:var(--muted)}
+  .chip:hover{color:var(--text);border-color:var(--accent)}
+  #verdict{margin-top:12px;border-radius:12px;padding:14px;display:none}
+  #verdict .bin{font-size:22px;font-weight:800}
+  #verdict ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.6}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+  .stat{background:#0d1628;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  .bar{height:8px;background:#0d1628;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+  footer{max-width:1080px;margin:auto;padding:0 20px 32px;color:var(--muted);font-size:13px;line-height:1.6}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Arbiter Hacks V1 · Theme Track: Rethinking Waste</span>
+  <h1>Bin<span>Right</span></h1>
+  <p class="sub">Most recycling fails before it starts: one food-soiled box can contaminate a whole bale.
+  BinRight is a <b>contamination-first</b> sorting coach for hostels &amp; campuses in India — it checks the
+  item <i>and its condition</i>, refuses to guess unknown items, and turns daily bin weights into an audit
+  wardens can act on. Works fully offline. By <b>Karan Chhunchha</b>.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1 · Which bin?</h2>
+      <p class="hint">Type an item (English or Hinglish — try “kela”, “akhbaar”, “chips packet”), then its condition. Condition can override the bin.</p>
+      <input id="q" placeholder="e.g. cardboard, plastic bottle, battery…">
+      <select id="cond">
+        <option value="clean">Clean &amp; dry</option>
+        <option value="food-soiled">Food-soiled / greasy</option>
+        <option value="oily">Oily residue inside</option>
+        <option value="wet">Wet / soaked</option>
+        <option value="broken-glass">Broken / sharp</option>
+        <option value="mixed">Mixed materials stuck together</option>
+      </select>
+      <div class="chips" id="chips"></div>
+      <button id="check">Check bin →</button>
+      <div id="verdict"></div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Don't know the item? Guided wizard</h2>
+      <p class="hint">Pick the material you can see. If you can't tell, BinRight says so — a wrong bin is worse than asking.</p>
+      <select id="wmat">
+        <option value="organic">Food / plant matter</option>
+        <option value="paper">Paper / cardboard</option>
+        <option value="pet-plastic">Hard plastic bottle/container</option>
+        <option value="glass">Glass</option>
+        <option value="metal">Metal can/tin</option>
+        <option value="textile">Cloth</option>
+        <option value="e-waste">Electronic / cable / charger</option>
+        <option value="sanitary">Sanitary / medical-ish</option>
+        <option value="unknown">I really can't tell</option>
+      </select>
+      <select id="wcond">
+        <option value="clean">Clean</option><option value="food-soiled">Food-soiled</option>
+        <option value="wet">Wet</option><option value="mixed">Mixed materials</option>
+      </select>
+      <button id="wizardBtn">Guide me →</button>
+      <div id="wizardOut" class="hint" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>3 · Hostel waste audit <span class="badge">demo data — labelled, replace with real weigh-ins</span></h2>
+    <p class="hint">Wardens log daily bin weights per floor. BinRight computes diversion rate (kept out of landfill),
+    contamination rate, a grade, and estimated CO₂e avoided (factors: wet→compost 0.5, dry recycling 1.2 kg CO₂e/kg — estimates, not measurements).</p>
+    <div class="stats" id="stats"></div>
+    <table><thead><tr><th>Floor</th><th>Diversion</th><th></th><th>Contamination</th><th>Grade</th></tr></thead>
+    <tbody id="floors"></tbody></table>
+    <form id="addForm" class="row" style="margin-top:14px">
+      <input name="floor" placeholder="Floor (e.g. Floor 3)" required style="flex:1;min-width:130px">
+      <input name="wet" type="number" step="0.1" min="0" placeholder="Wet kg" required style="width:110px">
+      <input name="dry" type="number" step="0.1" min="0" placeholder="Dry kg" required style="width:110px">
+      <input name="reject" type="number" step="0.1" min="0" placeholder="Reject kg" required style="width:110px">
+      <input name="contaminated" type="number" step="0.1" min="0" placeholder="Wrong-bin kg" required style="width:130px">
+      <button>Add today's weigh-in</button>
+      <button type="button" class="ghost" id="csv">Export CSV</button>
+      <button type="button" class="ghost" id="reset">Reset demo</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>4 · Collector pickup plan</h2>
+    <p class="hint">Kabadiwalas won't come for 2 kg. Lots become “ready” at 10 kg so one trip is worth it — less fuel, better rates.</p>
+    <div id="pickup"></div>
+  </section>
+</main>
+<footer>
+  Honest limits: rule-based catalogue (20 items + hazard/sanitary guards), not image recognition — no fake AI claims.
+  Local rules vary by city; BinRight flags where to check. Unknown items refuse rather than guess.<br>
+  BinRight · Karan Chhunchha · Arbiter Hacks V1, Rethinking Waste track.
+</footer>
+<script type="module">
+import { classify, wizard, auditSummary, floorLeaderboard, pickupPlan, toCSV, BINS, DEMO_LOG, DEMO_LOTS } from "./src/engine.mjs";
+const $ = id => document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips = ["cardboard","plastic bottle","chips packet","battery","kela","sanitary pad","glass bottle","old clothes"];
+$("chips").innerHTML = chips.map(c=>`<span class="chip">${c}</span>`).join("");
+document.querySelectorAll(".chip").forEach(el=>el.onclick=()=>{$("q").value=el.textContent;check();});
+function show(el,r){
+  el.style.display="block";
+  if(!r.ok){ el.style.background="#2a1414"; el.style.border="1px solid #ef4444";
+    el.innerHTML=`<div class="bin">🤔 I won't guess</div><p class="hint">${esc(r.why)}</p>`; return; }
+  const b=BINS[r.bin];
+  el.style.background="#0d1628"; el.style.border=`1px solid ${b.color}`;
+  el.innerHTML=`<div class="bin">${b.icon} ${b.label} <span class="hint">(${b.hi}) · ${Math.round(r.confidence*100)}% sure</span></div>
+    <p class="hint">${esc(r.why)}</p>${r.prep.length?`<ul>${r.prep.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}`;
+}
+function check(){ show($("verdict"), classify($("q").value, $("cond").value)); }
+$("check").onclick=check; $("q").onkeydown=e=>{if(e.key==="Enter")check();};
+$("wizardBtn").onclick=()=>{ const r=wizard({material:$("wmat").value,contamination:$("wcond").value});
+  $("wizardOut").innerHTML = r.ok ? `<b style="color:var(--text)">${BINS[r.bin].icon} ${r.binLabel}</b> — ${esc(r.why)}` : `🤔 ${esc(r.why)}`; };
+
+let log;
+try { const saved = JSON.parse(localStorage.getItem("binright-log") || "null");
+  log = Array.isArray(saved) ? saved : structuredClone(DEMO_LOG);
+} catch (_) { log = structuredClone(DEMO_LOG); }
+function render(){
+  const s=auditSummary(log);
+  $("stats").innerHTML=[["Diversion rate",s.diversionRate+"%"],["Contamination",s.contaminationRate+"%"],
+    ["Total logged",s.total.toFixed(1)+" kg"],["CO₂e avoided (est.)",s.co2eAvoidedKg+" kg"],["Overall grade",s.grade]]
+    .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  $("floors").innerHTML=floorLeaderboard(log).map(f=>`<tr><td>${esc(f.floor)}</td><td>${f.diversionRate}%</td>
+    <td style="width:34%"><div class="bar"><i style="width:${f.diversionRate}%"></i></div></td>
+    <td>${f.contaminationRate}%</td><td><b>${f.grade}</b></td></tr>`).join("");
+  const p=pickupPlan(DEMO_LOTS,10);
+  $("pickup").innerHTML=`<p class="hint">✅ Ready for pickup (${p.totalReadyKg} kg): <b style="color:var(--text)">${p.ready.map(l=>`${esc(l.material)} ${l.kg}kg`).join(" · ")}</b></p>
+    <p class="hint">⏳ Still collecting: ${p.waiting.map(l=>`${esc(l.material)} ${l.kg}kg (need ${l.needMoreKg}kg more)`).join(" · ")}</p>`;
+  localStorage.setItem("binright-log", JSON.stringify(log));
+}
+$("addForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  const entry={date:new Date().toISOString().slice(0,10),floor:String(f.get("floor")||"").trim(),wetKg:+f.get("wet"),dryKg:+f.get("dry"),
+    rejectKg:+f.get("reject"),hazardousKg:0,contaminatedKg:+f.get("contaminated")};
+  if(!entry.floor || entry.contaminatedKg > entry.wetKg+entry.dryKg+entry.rejectKg){
+    alert("Check the weigh-in: wrong-bin kg cannot exceed wet+dry+reject kg."); return; }
+  log.push(entry);e.target.reset();render();};
+$("csv").onclick=()=>{const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([toCSV(log)],{type:"text/csv"}));a.download="binright-audit.csv";a.click();};
+$("reset").onclick=()=>{log=structuredClone(DEMO_LOG);render();};
+render(); $("q").value="cardboard"; $("cond").value="food-soiled"; check();
+</script>
+</body>
+</html>

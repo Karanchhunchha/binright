@@ -1,0 +1,73 @@
+1
+00:00:00,000 --> 00:00:05,000
+I'm Karan Chhunchha. This is BinRight,
+for Arbiter Hacks V1, Rethinking Waste.
+
+2
+00:00:05,000 --> 00:00:09,000
+One food-soiled pizza box can spoil
+a hostel's recyclable load —
+
+3
+00:00:09,000 --> 00:00:12,000
+BinRight helps with that
+five-second decision.
+
+4
+00:00:19,000 --> 00:00:23,000
+Clean cardboard: Dry Recyclable.
+
+5
+00:00:28,000 --> 00:00:32,000
+Same box, food-soiled: Wet / Organic.
+
+6
+00:00:32,000 --> 00:00:38,000
+The fibres are ruined, so it composts
+instead. Condition beats material.
+
+7
+00:00:44,000 --> 00:00:47,000
+Unknown item? It won't guess —
+
+8
+00:00:47,000 --> 00:00:50,000
+it tells you to ask your warden
+or collector.
+
+9
+00:00:50,000 --> 00:00:53,000
+A wrong bin is worse than asking.
+
+10
+00:00:54,000 --> 00:00:58,000
+And it speaks Hinglish —
+kela is Wet, akhbaar is Dry.
+
+11
+00:01:02,000 --> 00:01:06,000
+Wardens log daily per-floor weigh-ins
+and get diversion, contamination,
+
+12
+00:01:06,000 --> 00:01:09,000
+a grade and a leaderboard.
+
+13
+00:01:09,000 --> 00:01:14,000
+In this labelled demo data,
+Floor 2 leads Floor 1.
+
+14
+00:01:17,000 --> 00:01:21,000
+Pickup lots turn ready at ten kilos —
+
+15
+00:01:21,000 --> 00:01:25,000
+raddi, cardboard and PET are ready,
+glass needs four more.
+
+16
+00:01:25,000 --> 00:01:30,000
+BinRight: sort by condition,
+not just by item. Thank you.

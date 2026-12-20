@@ -1,0 +1,142 @@
+1
+00:00:00,000 --> 00:00:05,000
+I'm Karan Chhunchha. This is BinRight,
+for Arbiter Hacks V1, Rethinking Waste.
+
+2
+00:00:05,000 --> 00:00:11,000
+In Indian hostels, one food-soiled pizza box
+in the dry bin can spoil a recyclable load.
+
+3
+00:00:11,000 --> 00:00:16,000
+BinRight helps with that five-second
+decision at the bin.
+
+4
+00:00:21,000 --> 00:00:27,000
+Clean cardboard goes to Dry Recyclable —
+flatten it, remove tape if easy.
+
+5
+00:00:32,000 --> 00:00:36,000
+Same box, food-soiled: Wet / Organic.
+
+6
+00:00:36,000 --> 00:00:39,500
+The fibres are ruined, so it composts instead.
+
+7
+00:00:39,500 --> 00:00:43,000
+Condition beats material —
+that's the whole idea.
+
+8
+00:00:47,000 --> 00:00:50,500
+Batteries go to Hazardous / E-waste —
+never in wet or dry;
+
+9
+00:00:50,500 --> 00:00:54,000
+they're a fire risk. Keep them separate
+for e-waste collection.
+
+10
+00:00:56,000 --> 00:00:58,000
+A chips packet is Reject.
+
+11
+00:00:58,000 --> 00:01:01,500
+Multilayer film is not recyclable
+in most Indian MRFs,
+
+12
+00:01:01,500 --> 00:01:05,000
+and BinRight says so instead of greenwashing.
+
+13
+00:01:09,000 --> 00:01:11,000
+Unknown item? It won't guess.
+
+14
+00:01:11,000 --> 00:01:15,000
+It tells you to use the wizard, or ask
+your warden or local collector.
+
+15
+00:01:15,000 --> 00:01:18,000
+A wrong bin is worse than asking.
+
+16
+00:01:20,000 --> 00:01:23,500
+And it understands Hinglish
+students actually use —
+
+17
+00:01:23,500 --> 00:01:27,000
+kela is Wet, and akhbaar is Dry.
+
+18
+00:01:30,000 --> 00:01:34,000
+For wardens, daily per-floor
+weigh-ins become
+
+19
+00:01:34,000 --> 00:01:38,000
+diversion and contamination rates,
+a grade, and a leaderboard.
+
+20
+00:01:38,000 --> 00:01:41,000
+In this labelled demo data:
+86.7% diversion,
+
+21
+00:01:41,000 --> 00:01:44,000
+5.4% contamination, grade B —
+and Floor 2 leads Floor 1.
+
+22
+00:01:55,000 --> 00:01:58,500
+Add a weigh-in, and everything
+updates instantly —
+
+23
+00:01:58,500 --> 00:02:01,000
+now 231 kilos logged,
+with Floor 3 on the board.
+
+24
+00:02:01,000 --> 00:02:03,000
+One click exports the CSV.
+
+25
+00:02:06,000 --> 00:02:09,000
+Pickup lots turn ready at ten kilos:
+
+26
+00:02:09,000 --> 00:02:13,000
+raddi, cardboard and PET are ready —
+52.5 kilos total.
+
+27
+00:02:13,000 --> 00:02:17,000
+Glass needs four kilos more,
+aluminium six point five.
+
+28
+00:02:19,000 --> 00:02:22,000
+Measure it in one hostel over four weeks:
+
+29
+00:02:22,000 --> 00:02:24,500
+one baseline week, three with BinRight.
+
+30
+00:02:24,500 --> 00:02:27,500
+Target: contamination down 30%,
+diversion up 10 points.
+
+31
+00:02:27,500 --> 00:02:30,000
+Sort by condition, not just by item. Thank you.
